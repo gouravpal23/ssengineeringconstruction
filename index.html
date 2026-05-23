@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ssengineeringconstruction – Urgent Hiring</title>
+<meta name="description" content="Ssengineeringconstruction – India's trusted engineering and construction manpower company. Urgent hiring for skilled and unskilled workers across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A;
+  --navy2:#0d2548;
+  --yellow:#F5A623;
+  --green:#3DBE29;
+  --white:#FFFFFF;
+  --black:#111111;
+  --gray:#F4F5F7;
+  --gray2:#e8eaee;
+  --text:#1a1a2e;
+  --muted:#5a6a7e;
+  --card-bg:#fff;
+  --card-border:#e2e8f0;
+  --transition:0.32s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --gray:#101c2e;
+  --gray2:#1a2a40;
+  --text:#e8f0fe;
+  --muted:#8faac3;
+  --card-bg:#0d2045;
+  --card-border:#1e3a5f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--gray);color:var(--text);overflow-x:hidden;transition:background var(--transition),color var(--transition)}
+h1,h2,h3,h4,h5,h6{font-family:'Barlow Condensed',sans-serif;letter-spacing:0.01em}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:inherit}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity 0.6s}
+#loader.hidden{opacity:0;pointer-events:none}
+.loader-logo{width:80px;height:80px;background:linear-gradient(135deg,var(--green),#28a016);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:#fff;animation:logoPulse 1.2s ease-in-out infinite}
+.loader-bar{width:220px;height:4px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.loader-fill{height:100%;background:var(--yellow);border-radius:99px;animation:loadFill 1.8s ease forwards}
+.loader-text{color:rgba(255,255,255,.6);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes loadFill{from{width:0}to{width:100%}}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--navy);border-bottom:2px solid var(--yellow);transition:box-shadow var(--transition)}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.35)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--green),#28a016);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:#fff;flex-shrink:0}
+.nav-brand{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#fff;line-height:1.15}
+.nav-brand span{color:var(--yellow)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,.8);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--yellow)}
+.nav-right{display:flex;align-items:center;gap:.65rem}
+.btn-nav{background:var(--yellow);color:var(--navy);font-weight:800;font-size:13px;padding:8px 18px;border-radius:6px;letter-spacing:.05em;text-transform:uppercase;transition:background .2s,transform .15s;display:inline-block}
+.btn-nav:hover{background:#e8941a;transform:translateY(-1px)}
+.theme-btn{background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:8px;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.theme-btn:hover{background:rgba(255,255,255,.2)}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:26px;line-height:1;padding:4px}
+@media(max-width:900px){.nav-links{display:none}.hamburger{display:block}}
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding:1.5rem;z-index:999;flex-direction:column;gap:.75rem}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:#fff;font-size:16px;font-weight:600;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:5rem 1.5rem 3rem;text-align:center}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,166,35,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,.06) 1px,transparent 1px);background-size:60px 60px}
+.hero-skyline{position:absolute;bottom:0;left:0;right:0;height:200px}
+.hero-skyline svg{width:100%;height:100%}
+.float-icon{position:absolute;font-size:26px;opacity:.16;animation:iconFloat 6s ease-in-out infinite}
+.f1{top:14%;left:7%;animation-delay:0s}
+.f2{top:22%;right:9%;animation-delay:1.3s}
+.f3{top:52%;left:4%;animation-delay:2.5s}
+.f4{top:38%;right:5%;animation-delay:.7s}
+.f5{top:68%;left:14%;animation-delay:3.8s}
+.f6{top:18%;left:44%;animation-delay:1.9s}
+.f7{top:58%;right:18%;animation-delay:4.4s}
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(7deg)}}
+.hero-content{position:relative;z-index:2;max-width:880px}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,166,35,.13);border:1px solid rgba(245,166,35,.5);color:var(--yellow);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:1.5rem;animation:fadeUp .7s ease}
+.badge-dot{width:7px;height:7px;background:var(--yellow);border-radius:50%;animation:blink 1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3.5rem,11vw,7.5rem);font-weight:900;color:#fff;line-height:.92;text-transform:uppercase;animation:fadeUp .8s ease .1s both}
+.hero-h1 .yl{color:var(--yellow)}
+.hero-h1 .gr{color:var(--green)}
+.hero-sub{font-size:clamp(1rem,2.8vw,1.4rem);color:rgba(255,255,255,.7);margin:1.2rem 0 1.8rem;animation:fadeUp .8s ease .25s both}
+.hero-phone{display:inline-flex;align-items:center;gap:.5rem;background:rgba(61,190,41,.12);border:1px solid rgba(61,190,41,.4);color:var(--green);font-size:1.05rem;font-weight:700;padding:8px 20px;border-radius:8px;margin-bottom:2rem;animation:fadeUp .8s ease .35s both}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease .45s both}
+.btn-primary{background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;padding:14px 38px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em;transition:all .25s;display:inline-block;box-shadow:0 4px 18px rgba(245,166,35,.3)}
+.btn-primary:hover{background:#e8941a;transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,166,35,.4)}
+.btn-outline{background:transparent;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;padding:13px 38px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em;border:2px solid rgba(255,255,255,.35);transition:all .25s;display:inline-block}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;animation:fadeUp .8s ease .55s both}
+.hstat .num{font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;font-weight:900;color:var(--yellow)}
+.hstat .lbl{font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* COUNTER STRIP */
+.counter-strip{background:var(--yellow);padding:2.5rem 1.5rem}
+.counter-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1.5rem}
+.citem{text-align:center}
+.cnum{font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;font-weight:900;color:var(--navy)}
+.clbl{font-size:.8rem;font-weight:700;color:rgba(11,31,58,.6);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+
+/* SECTIONS */
+section{padding:5rem 1.5rem}
+.inner{max-width:1280px;margin:0 auto}
+.stag{display:inline-block;background:rgba(245,166,35,.1);color:var(--yellow);border:1px solid rgba(245,166,35,.3);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:.7rem}
+.sh2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:.5rem}
+.sh2 .a{color:var(--yellow)}
+.sh2 .g{color:var(--green)}
+.ssub{color:var(--muted);max-width:600px;line-height:1.7;font-size:.95rem;margin-bottom:2.5rem}
+.tc{text-align:center}
+.tc .ssub{margin-left:auto;margin-right:auto}
+
+/* JOBS */
+.jobs-bg{background:var(--gray2)}
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:1.2rem}
+.job-card{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;transition:all var(--transition);position:relative;overflow:hidden}
+.job-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--yellow),var(--green));transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.job-card:hover::before{transform:scaleX(1)}
+.job-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(11,31,58,.1);border-color:rgba(245,166,35,.4)}
+.jicon{width:50px;height:50px;border-radius:12px;background:rgba(245,166,35,.1);display:flex;align-items:center;justify-content:center;font-size:24px}
+.jtitle{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:800;color:var(--text);text-transform:uppercase}
+.jdesc{font-size:.85rem;color:var(--muted);line-height:1.6;flex:1}
+.jsalary{font-size:.8rem;font-weight:700;color:var(--green);background:rgba(61,190,41,.08);padding:4px 10px;border-radius:6px;display:inline-block}
+.japply{margin-top:.4rem;background:var(--navy);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.93rem;font-weight:700;padding:9px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em;transition:all .2s;text-align:center;display:block}
+.japply:hover{background:var(--yellow);color:var(--navy)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-vis{background:var(--navy);border-radius:20px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:2rem}
+.about-vis svg{width:100%;max-width:380px}
+.about-nums{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.anum{background:var(--gray2);border-radius:12px;padding:1.2rem;border-left:4px solid var(--yellow)}
+.anum .n{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:900;color:var(--yellow)}
+.anum .l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+
+/* SKILLS */
+.skills-bg{background:var(--navy)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:1.2rem}
+.sk-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:1.75rem 1.2rem;text-align:center;transition:all var(--transition)}
+.sk-card:hover{background:rgba(245,166,35,.09);border-color:var(--yellow);transform:translateY(-4px)}
+.sk-icon{font-size:2.4rem;margin-bottom:.7rem}
+.sk-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:.35rem}
+.sk-desc{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.6}
+
+/* ENV */
+.env-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.5rem}
+.env-card{border-radius:16px;overflow:hidden;position:relative;min-height:195px;transition:transform var(--transition)}
+.env-card:hover{transform:scale(1.025)}
+.env-inner{position:absolute;inset:0;display:flex;align-items:flex-end;padding:1.5rem}
+.env-label{background:rgba(11,31,58,.85);color:#fff;border-radius:8px;padding:.5rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:800;text-transform:uppercase;border-left:3px solid var(--yellow)}
+.e1{background:linear-gradient(135deg,#1a3a6e,#0d2548)}
+.e2{background:linear-gradient(135deg,#2d1a0e,#5c3010)}
+.e3{background:linear-gradient(135deg,#0d3a1a,#1a6b30)}
+.e4{background:linear-gradient(135deg,#1a1a3e,#2d2d6e)}
+.env-bg-icon{font-size:5rem;opacity:.25;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* LOCATIONS */
+.loc-bg{background:var(--gray2)}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1.2rem}
+.loc-card{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:14px;padding:1.5rem;text-align:center;transition:all var(--transition)}
+.loc-card:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 10px 28px rgba(61,190,41,.1)}
+.loc-pin{font-size:2.2rem;margin-bottom:.5rem}
+.loc-name{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:800;color:var(--text);text-transform:uppercase}
+.loc-tag{font-size:.76rem;color:var(--muted);margin-top:.25rem}
+
+/* DUTY */
+.duty-bg{background:var(--navy)}
+.duty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.2rem}
+.duty-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:1.75rem;text-align:center;transition:all var(--transition)}
+.duty-card:hover{background:rgba(61,190,41,.07);border-color:var(--green)}
+.dnum{font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;font-weight:900;color:var(--yellow);line-height:1}
+.dunit{font-size:.82rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.dlabel{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:#fff;text-transform:uppercase;margin-top:.6rem}
+
+/* BENEFITS */
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.2rem}
+.ben-card{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;transition:all var(--transition)}
+.ben-card:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 10px 28px rgba(61,190,41,.09)}
+.bicon{width:48px;height:48px;border-radius:12px;background:rgba(61,190,41,.1);display:flex;align-items:center;justify-content:center;font-size:22px}
+.bname{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;color:var(--text);text-transform:uppercase}
+.bdesc{font-size:.83rem;color:var(--muted);line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-bg{background:var(--gray2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.5rem}
+.tcard{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:16px;padding:1.75rem;position:relative}
+.tcard::before{content:'"';position:absolute;top:.4rem;right:1.2rem;font-size:5rem;font-family:Georgia,serif;color:rgba(245,166,35,.1);line-height:1}
+.tstars{color:var(--yellow);font-size:.95rem;margin-bottom:.7rem;letter-spacing:2px}
+.ttext{font-size:.92rem;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:1rem}
+.tauthor{display:flex;align-items:center;gap:.7rem}
+.tavatar{width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;color:var(--yellow);flex-shrink:0}
+.tname{font-weight:700;font-size:.92rem;color:var(--text)}
+.trole{font-size:.76rem;color:var(--muted)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;max-width:760px;margin:0 auto}
+.faq-item{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1.15rem 1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;transition:color .2s}
+.faq-q:hover{color:var(--yellow)}
+.faq-arrow{font-size:1rem;transition:transform .3s;color:var(--yellow)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-ai{padding:0 1.5rem 1.15rem;font-size:.92rem;color:var(--muted);line-height:1.75}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-item.open .faq-a{max-height:300px}
+
+/* CONTACT */
+.contact-bg{background:var(--navy)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+.cinfo{display:flex;flex-direction:column;gap:1.1rem}
+.citem{display:flex;align-items:flex-start;gap:.8rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem 1.25rem}
+.cicn{font-size:1.3rem;margin-top:2px;line-height:1}
+.clabel{font-size:.75rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.cval{font-size:.97rem;font-weight:600;color:#fff}
+.cval a{color:var(--green);text-decoration:underline}
+.cform{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:2rem}
+.cftitle{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:1.25rem}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
+.flabel{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em}
+.finput{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 14px;color:#fff;font-size:.93rem;font-family:inherit;outline:none;transition:border-color .2s;width:100%}
+.finput::placeholder{color:rgba(255,255,255,.28)}
+.finput:focus{border-color:var(--yellow)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.fg2{grid-template-columns:1fr}}
+.btn-submit{width:100%;background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:800;padding:13px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em;transition:all .2s;border:none;cursor:pointer}
+.btn-submit:hover{background:#e8941a;transform:translateY(-2px)}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--green);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;padding:12px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em;transition:all .2s;text-decoration:none}
+.btn-wa:hover{background:#2da81e;transform:translateY(-2px)}
+.map-ph{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;height:140px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:.88rem;gap:.5rem;margin-top:.85rem}
+
+/* FOOTER */
+footer{background:#0a0f1a;color:rgba(255,255,255,.6);padding:3rem 1.5rem 1.5rem}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.footer-grid{grid-template-columns:1fr}}
+.fbrand{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:900;color:#fff;text-transform:uppercase;margin-bottom:.6rem}
+.fdesc{font-size:.83rem;line-height:1.7}
+.fctitle{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:.8rem;letter-spacing:.05em}
+.flinks{display:flex;flex-direction:column;gap:.45rem}
+.flinks a{font-size:.83rem;color:rgba(255,255,255,.5);transition:color .2s}
+.flinks a:hover{color:var(--yellow)}
+.fbar{border-top:1px solid rgba(255,255,255,.07);padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fcopy{font-size:.78rem}
+.fsoc{display:flex;gap:.65rem}
+.fsoc a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background .2s}
+.fsoc a:hover{background:var(--yellow);color:var(--navy)}
+
+/* FLOATING WA */
+.wa-float{position:fixed;bottom:1.75rem;right:1.75rem;z-index:900;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 22px rgba(61,190,41,.4);transition:transform .25s,box-shadow .25s;animation:iconFloat 3s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 10px 30px rgba(61,190,41,.5)}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(11,31,58,.88);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:1rem}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--card-bg);border-radius:18px;padding:2.25rem;max-width:490px;width:100%;transform:translateY(20px);transition:transform .35s;max-height:92vh;overflow-y:auto}
+.modal-ov.open .modal-box{transform:translateY(0)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:1.65rem;font-weight:900;color:var(--text);text-transform:uppercase}
+.modal-x{background:var(--gray2);border:none;border-radius:8px;width:34px;height:34px;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;color:var(--muted);transition:background .2s}
+.modal-x:hover{background:var(--yellow);color:var(--navy)}
+.mfg{margin-bottom:.8rem;display:flex;flex-direction:column;gap:.3rem}
+.mlabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.minput{width:100%;background:var(--gray2);border:1.5px solid var(--card-border);border-radius:8px;padding:10px 14px;font-size:.93rem;font-family:inherit;color:var(--text);outline:none;transition:border-color .2s}
+.minput:focus{border-color:var(--yellow)}
+.msubmit{width:100%;background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:800;padding:13px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em;border:none;cursor:pointer;transition:all .2s;margin-top:.4rem}
+.msubmit:hover{background:#e8941a}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">S</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Ssengineeringconstruction</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon">S</div>
+      <div class="nav-brand">SS<span>engineering</span><br>construction</div>
+    </a>
+    <div class="nav-links">
+      <a href="#jobs">Jobs</a>
+      <a href="#about">About</a>
+      <a href="#locations">Locations</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn">🌙</button>
+      <a class="btn-nav" href="#" onclick="openModal();return false">Apply Now</a>
+      <button class="hamburger" id="hbg">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mNav">
+  <a href="#jobs" onclick="closeMobile()">Jobs</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#locations" onclick="closeMobile()">Locations</a>
+  <a href="#benefits" onclick="closeMobile()">Benefits</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#" onclick="openModal();closeMobile();return false">Apply Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="float-icon f1">⛑️</div>
+  <div class="float-icon f2">🔧</div>
+  <div class="float-icon f3">⚙️</div>
+  <div class="float-icon f4">🔨</div>
+  <div class="float-icon f5">🏗️</div>
+  <div class="float-icon f6">🛠️</div>
+  <div class="float-icon f7">🔩</div>
+  <div class="hero-skyline">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="rgba(255,255,255,.04)">
+        <rect x="10" y="70" width="60" height="130"/><rect x="22" y="50" width="16" height="20"/><rect x="80" y="90" width="80" height="110"/><rect x="100" y="60" width="10" height="30"/>
+        <rect x="180" y="30" width="55" height="170"/><rect x="190" y="10" width="9" height="20"/><rect x="250" y="80" width="75" height="120"/><rect x="340" y="50" width="95" height="150"/>
+        <rect x="360" y="20" width="12" height="30"/><rect x="385" y="20" width="12" height="30"/><rect x="450" y="100" width="65" height="100"/><rect x="535" y="40" width="85" height="160"/>
+        <rect x="548" y="12" width="10" height="28"/><rect x="638" y="70" width="58" height="130"/><rect x="712" y="30" width="75" height="170"/><rect x="723" y="8" width="9" height="22"/>
+        <rect x="800" y="60" width="90" height="140"/><rect x="820" y="32" width="12" height="28"/><rect x="905" y="90" width="65" height="110"/><rect x="985" y="45" width="78" height="155"/>
+        <rect x="996" y="18" width="10" height="27"/><rect x="1078" y="72" width="68" height="128"/><rect x="1160" y="38" width="82" height="162"/><rect x="1172" y="12" width="10" height="26"/>
+        <rect x="1258" y="82" width="72" height="118"/><rect x="1348" y="52" width="80" height="148"/>
+        <rect x="476" y="12" width="4" height="88"/><rect x="476" y="12" width="58" height="3"/><rect x="530" y="12" width="4" height="36"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span> Urgent Hiring 2024</div>
+    <h1 class="hero-h1">URGENT<br><span class="yl">HIRING</span><br><span class="gr">NOW</span></h1>
+    <p class="hero-sub">New Expanded Roles Available Across India<br>Skilled &amp; Unskilled Workforce – Apply Today</p>
+    <div class="hero-phone">📞 Call / WhatsApp: <strong>7302623229</strong></div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#" onclick="openModal();return false">Apply Now</a>
+      <a class="btn-outline" href="#contact">Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num" data-count="5000">0+</div><div class="lbl">Workers Placed</div></div>
+      <div class="hstat"><div class="num" data-count="50">0+</div><div class="lbl">Projects</div></div>
+      <div class="hstat"><div class="num" data-count="10">0+</div><div class="lbl">States</div></div>
+      <div class="hstat"><div class="num" data-count="8">0+</div><div class="lbl">Years Exp.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER STRIP -->
+<div class="counter-strip">
+  <div class="counter-grid">
+    <div class="citem"><div class="cnum" data-count="5000">0</div><div class="clbl">Workers Placed</div></div>
+    <div class="citem"><div class="cnum" data-count="200">0</div><div class="clbl">Companies Served</div></div>
+    <div class="citem"><div class="cnum" data-count="50">0</div><div class="clbl">Active Projects</div></div>
+    <div class="citem"><div class="cnum" data-count="8">0</div><div class="clbl">Years in Business</div></div>
+  </div>
+</div>
+
+<!-- JOBS -->
+<section id="jobs" class="jobs-bg">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">⚡ Now Hiring</div>
+      <h2 class="sh2">Job <span class="a">Categories</span></h2>
+      <p class="ssub">Urgently hiring for multiple positions across factories, construction sites, and industrial plants across India.</p>
+    </div>
+    <div class="jobs-grid reveal">
+      <div class="job-card"><div class="jicon">👷</div><div class="jtitle">Labour / Helper</div><div class="jdesc">General site labour and helper roles for construction projects. No prior experience required.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">🔧</div><div class="jtitle">Fitter / Welder</div><div class="jdesc">Pipe fitting, structural fitting, arc and MIG welding for industrial projects.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">⚡</div><div class="jtitle">Electrician / Plumber</div><div class="jdesc">Electrical wiring, panel installations, and plumbing for industrial and residential sites.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">📋</div><div class="jtitle">Supervisor</div><div class="jdesc">Manage teams on-site, coordinate with project managers, ensure quality and safety.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">⚙️</div><div class="jtitle">Mechanical Engineer</div><div class="jdesc">Design, maintain, and oversee mechanical systems in factories and industrial plants.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">🏗️</div><div class="jtitle">Construction Labour</div><div class="jdesc">Building construction work including masonry, shuttering, and concreting.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">🏭</div><div class="jtitle">Factory Hand</div><div class="jdesc">Production line and assembly work in manufacturing and processing units.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">🔩</div><div class="jtitle">Fabrication Fitter</div><div class="jdesc">Metal fabrication, structural steel assembly, and precision fitting for heavy industry.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">🔥</div><div class="jtitle">Welding Specialist</div><div class="jdesc">Specialized welding: TIG, MIG, arc. Pipeline and pressure vessel work.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">🦺</div><div class="jtitle">Site Supervisor</div><div class="jdesc">Oversee daily site operations, safety compliance, and team coordination.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+      <div class="job-card"><div class="jicon">📊</div><div class="jtitle">Project Manager</div><div class="jdesc">End-to-end project management for large-scale construction and industrial projects.</div><a class="japply" href="#" onclick="openModal();return false">Apply Now</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="stag">🏢 About Us</div>
+        <h2 class="sh2">Who We <span class="a">Are</span></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.1rem"><strong>Ssengineeringconstruction</strong> is a growing engineering and construction manpower company providing skilled and unskilled workforce for factories, construction projects, industrial plants, and infrastructure development across India.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem">We bridge the gap between talented workers and top industrial companies. With 8+ years of experience and a network spanning 10 states, we ensure the right talent reaches the right project — on time, every time.</p>
+        <div class="about-nums">
+          <div class="anum"><div class="n">5000+</div><div class="l">Workers Placed</div></div>
+          <div class="anum"><div class="n">200+</div><div class="l">Client Companies</div></div>
+          <div class="anum"><div class="n">10</div><div class="l">States Covered</div></div>
+          <div class="anum"><div class="n">8 Yrs</div><div class="l">Experience</div></div>
+        </div>
+      </div>
+      <div class="about-vis reveal">
+        <svg viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="60" width="80" height="220" fill="#1a3a6e" rx="4"/>
+          <rect x="30" y="70" width="18" height="22" fill="#F5A623" opacity=".7" rx="2"/>
+          <rect x="56" y="70" width="18" height="22" fill="#F5A623" opacity=".45" rx="2"/>
+          <rect x="64" y="32" width="8" height="28" fill="#3DBE29"/>
+          <rect x="30" y="104" width="18" height="22" fill="#F5A623" opacity=".55" rx="2"/>
+          <rect x="56" y="104" width="18" height="22" fill="#F5A623" opacity=".3" rx="2"/>
+          <rect x="120" y="20" width="100" height="260" fill="#0d2548" rx="4"/>
+          <rect x="132" y="32" width="22" height="26" fill="#F5A623" opacity=".8" rx="2"/>
+          <rect x="162" y="32" width="22" height="26" fill="#F5A623" opacity=".5" rx="2"/>
+          <rect x="192" y="32" width="22" height="26" fill="#F5A623" opacity=".4" rx="2"/>
+          <rect x="132" y="68" width="22" height="26" fill="#F5A623" opacity=".5" rx="2"/>
+          <rect x="162" y="68" width="22" height="26" fill="#3DBE29" opacity=".55" rx="2"/>
+          <rect x="192" y="68" width="22" height="26" fill="#F5A623" opacity=".3" rx="2"/>
+          <rect x="168" y="0" width="4" height="20" fill="#3DBE29"/>
+          <rect x="156" y="0" width="56" height="3" fill="#3DBE29"/>
+          <rect x="208" y="3" width="3" height="15" fill="#3DBE29"/>
+          <rect x="240" y="80" width="90" height="200" fill="#132d54" rx="4"/>
+          <rect x="252" y="92" width="18" height="22" fill="#F5A623" opacity=".7" rx="2"/>
+          <rect x="278" y="92" width="18" height="22" fill="#F5A623" opacity=".4" rx="2"/>
+          <rect x="304" y="92" width="18" height="22" fill="#3DBE29" opacity=".5" rx="2"/>
+          <rect x="0" y="278" width="380" height="4" fill="#F5A623" opacity=".25" rx="2"/>
+          <circle cx="50" cy="268" r="8" fill="#F5A623"/>
+          <rect x="45" y="276" width="10" height="4" fill="#0d2548" rx="1"/>
+          <circle cx="180" cy="268" r="8" fill="#3DBE29"/>
+          <rect x="175" y="276" width="10" height="4" fill="#0d2548" rx="1"/>
+          <text x="138" y="185" font-family="Barlow Condensed,sans-serif" font-size="72" font-weight="900" fill="#3DBE29" opacity=".15">S</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">💡 Requirements</div>
+      <h2 class="sh2" style="color:#fff">Skills <span class="a">Required</span></h2>
+      <p class="ssub" style="margin-left:auto;margin-right:auto;color:rgba(255,255,255,.5)">What we look for in our workers and candidates.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="sk-card"><div class="sk-icon">⭐</div><div class="sk-name">Experience Preferred</div><div class="sk-desc">Prior industrial or construction experience gives you an edge, though freshers are welcome.</div></div>
+      <div class="sk-card"><div class="sk-icon">🔧</div><div class="sk-name">Technical Knowledge</div><div class="sk-desc">Understanding of relevant trade – welding, electrical, plumbing, or mechanical systems.</div></div>
+      <div class="sk-card"><div class="sk-icon">👁️</div><div class="sk-name">Work & Supervision</div><div class="sk-desc">Ability to work under supervision and follow project timelines and quality standards.</div></div>
+      <div class="sk-card"><div class="sk-icon">🦺</div><div class="sk-name">Safety Awareness</div><div class="sk-desc">Knowledge of industrial safety protocols, PPE usage, and hazard identification.</div></div>
+      <div class="sk-card"><div class="sk-icon">🏗️</div><div class="sk-name">Machine Handling</div><div class="sk-desc">Ability to operate relevant machinery safely and efficiently as per job requirement.</div></div>
+      <div class="sk-card"><div class="sk-icon">🤝</div><div class="sk-name">Teamwork</div><div class="sk-desc">Strong ability to collaborate with diverse teams across industrial environments.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK ENVIRONMENT -->
+<section id="environment">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">🏭 Work Sectors</div>
+      <h2 class="sh2">Work <span class="a">Environment</span></h2>
+      <p class="ssub">We place workers across diverse industrial and construction environments throughout India.</p>
+    </div>
+    <div class="env-grid reveal">
+      <div class="env-card e1"><div class="env-bg-icon">🏗️</div><div class="env-inner"><div class="env-label">Building Construction</div></div></div>
+      <div class="env-card e2"><div class="env-bg-icon">🚗</div><div class="env-inner"><div class="env-label">Auto Manufacturing</div></div></div>
+      <div class="env-card e3"><div class="env-bg-icon">🧪</div><div class="env-inner"><div class="env-label">Chemical Processing</div></div></div>
+      <div class="env-card e4"><div class="env-bg-icon">🌉</div><div class="env-inner"><div class="env-label">Infrastructure Development</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations" class="loc-bg">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">📍 Pan-India</div>
+      <h2 class="sh2">We Operate <span class="a">Across India</span></h2>
+      <p class="ssub">Jobs available in multiple cities and states. Accommodation support provided at locations.</p>
+    </div>
+    <div class="loc-grid reveal">
+      <div class="loc-card"><div class="loc-pin">📍</div><div class="loc-name">Gujarat</div><div class="loc-tag">Petrochemical & Manufacturing Hub</div></div>
+      <div class="loc-card"><div class="loc-pin">📍</div><div class="loc-name">Panipat</div><div class="loc-tag">Refinery & Industrial Zone</div></div>
+      <div class="loc-card"><div class="loc-pin">📍</div><div class="loc-name">Delhi NCR</div><div class="loc-tag">Construction & Infrastructure</div></div>
+      <div class="loc-card"><div class="loc-pin">📍</div><div class="loc-name">Mumbai</div><div class="loc-tag">Metro & Port Projects</div></div>
+      <div class="loc-card"><div class="loc-pin">📍</div><div class="loc-name">Bengaluru</div><div class="loc-tag">Industrial & Tech Parks</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DUTY HOURS -->
+<section class="duty-bg">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">⏰ Work Schedule</div>
+      <h2 class="sh2" style="color:#fff">Duty <span class="a">Hours</span></h2>
+    </div>
+    <div class="duty-grid reveal" style="margin-top:2rem">
+      <div class="duty-card"><div class="dnum">8</div><div class="dunit">Hours</div><div class="dlabel">Per Day</div></div>
+      <div class="duty-card"><div class="dnum">OT</div><div class="dunit">Available</div><div class="dlabel">Overtime</div></div>
+      <div class="duty-card"><div class="dnum">1</div><div class="dunit">Day/Week</div><div class="dlabel">Weekly Off</div></div>
+      <div class="duty-card"><div class="dnum">3</div><div class="dunit">Shifts</div><div class="dlabel">Shift Options</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">🎁 Perks</div>
+      <h2 class="sh2">Employee <span class="g">Benefits</span></h2>
+      <p class="ssub">We take care of our workers. Here's what you get when you join through us.</p>
+    </div>
+    <div class="ben-grid reveal">
+      <div class="ben-card"><div class="bicon">🏠</div><div class="bname">Free Accommodation</div><div class="bdesc">Company-arranged accommodation near the worksite at no cost to the worker.</div></div>
+      <div class="ben-card"><div class="bicon">🚌</div><div class="bname">Transportation</div><div class="bdesc">Pick-up and drop facility arranged to and from the worksite daily.</div></div>
+      <div class="ben-card"><div class="bicon">💰</div><div class="bname">Bonuses</div><div class="bdesc">Performance bonuses, festival bonuses, and project completion incentives.</div></div>
+      <div class="ben-card"><div class="bicon">🏖️</div><div class="bname">Annual Leave</div><div class="bdesc">Paid annual leave as per government norms plus casual and sick leave allowance.</div></div>
+      <div class="ben-card"><div class="bicon">🛡️</div><div class="bname">Insurance & Safety</div><div class="bdesc">Accident insurance, safety gear provided, and health coverage for workers.</div></div>
+      <div class="ben-card"><div class="bicon">👨‍👩‍👧</div><div class="bname">Family Stay Support</div><div class="bdesc">Support for family accommodation on long-term project deployments at select locations.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg">
+  <div class="inner">
+    <div class="tc reveal">
+      <div class="stag">💬 Reviews</div>
+      <h2 class="sh2">What <span class="a">Workers Say</span></h2>
+    </div>
+    <div class="testi-grid reveal" style="margin-top:2rem">
+      <div class="tcard"><div class="tstars">★★★★★</div><div class="ttext">Ssengineeringconstruction placed me at a refinery in Panipat within a week of applying. Accommodation was arranged and salary was on time every month. Highly recommended.</div><div class="tauthor"><div class="tavatar">RK</div><div><div class="tname">Ramesh Kumar</div><div class="trole">Fitter – Panipat Refinery</div></div></div></div>
+      <div class="tcard"><div class="tstars">★★★★★</div><div class="ttext">I was unemployed for months before I called this number. Within 2 weeks I was working at a construction site in Gujarat. The team is very supportive and helpful.</div><div class="tauthor"><div class="tavatar">MS</div><div><div class="tname">Mahesh Singh</div><div class="trole">Site Labour – Gujarat</div></div></div></div>
+      <div class="tcard"><div class="tstars">★★★★☆</div><div class="ttext">As a client, we have hired 50+ workers through Ssengineeringconstruction. The manpower quality is good and they respond quickly to our requirements. Great agency.</div><div class="tauthor"><div class="tavatar">AP</div><div><div class="tname">Anand Patel</div><div class="trole">HR Manager – Manufacturing Co.</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="inner">
+    <div class="tc reveal" style="margin-bottom:2rem">
+      <div class="stag">❓ FAQ</div>
+      <h2 class="sh2">Frequently <span class="a">Asked</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I apply for a job?<span class="faq-arrow">▼</span></button><div class="faq-a"><div class="faq-ai">Click "Apply Now" on this page and fill out the short form, or call/WhatsApp us at 7302623229. We will get back to you within 24 hours.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is accommodation really free?<span class="faq-arrow">▼</span></button><div class="faq-a"><div class="faq-ai">Yes. For out-of-state placements, we arrange shared accommodation near the worksite at no cost to the worker. Meals may or may not be included depending on client policy.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What documents are required?<span class="faq-arrow">▼</span></button><div class="faq-a"><div class="faq-ai">You need a valid Aadhaar card, a passport-size photo, and any relevant trade certificates or ITI/diploma documents. Basic bank account details are needed for salary processing.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is there a placement fee?<span class="faq-arrow">▼</span></button><div class="faq-a"><div class="faq-ai">No. We do not charge workers any placement fee. Our services are completely free for job seekers. We are paid by the hiring companies.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How long does the placement process take?<span class="faq-arrow">▼</span></button><div class="faq-a"><div class="faq-ai">In most cases, we place a candidate within 3-10 working days after document verification. Urgent positions may be filled in 1-2 days.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you hire freshers with no experience?<span class="faq-arrow">▼</span></button><div class="faq-a"><div class="faq-ai">Yes! We have roles for both experienced professionals and freshers. Labour, helper, and factory hand positions do not require prior experience. Basic on-site training is provided.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="inner">
+    <div class="tc reveal" style="margin-bottom:2.5rem">
+      <div class="stag">📞 Get In Touch</div>
+      <h2 class="sh2" style="color:#fff">Contact <span class="a">Us</span></h2>
+      <p class="ssub" style="color:rgba(255,255,255,.5);margin-left:auto;margin-right:auto">Ready to apply or looking for manpower? Reach out today.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="cinfo">
+        <div class="citem"><div class="cicn">📞</div><div><div class="clabel">Phone / WhatsApp</div><div class="cval">7302623229</div></div></div>
+        <div class="citem"><div class="cicn">📧</div><div><div class="clabel">Email</div><div class="cval"><a href="mailto:ssengineeringconstruction2@gmail.com">ssengineeringconstruction2@gmail.com</a></div></div></div>
+        <div class="citem"><div class="cicn">🏢</div><div><div class="clabel">Company</div><div class="cval">Ssengineeringconstruction</div></div></div>
+        <div class="citem"><div class="cicn">🗓️</div><div><div class="clabel">Response Time</div><div class="cval">Within 24 Hours</div></div></div>
+        <a href="https://wa.me/917302623229" target="_blank" class="btn-wa">💬 Chat on WhatsApp</a>
+        <a href="mailto:ssengineeringconstruction2@gmail.com" class="btn-wa" style="background:var(--yellow);color:var(--navy)">✉️ Send Email</a>
+        <div class="map-ph">🗺️ Pan-India — Gujarat · Panipat · Delhi · Mumbai · Bengaluru</div>
+      </div>
+      <div class="cform reveal">
+        <div class="cftitle">Send an Inquiry</div>
+        <div class="fg2">
+          <div class="fg"><label class="flabel">Full Name</label><input class="finput" type="text" placeholder="Your name" id="cName"></div>
+          <div class="fg"><label class="flabel">Phone Number</label><input class="finput" type="tel" placeholder="10-digit number" id="cPhone"></div>
+        </div>
+        <div class="fg"><label class="flabel">Job Role Interested In</label>
+          <select class="finput" id="cRole">
+            <option value="">Select a role</option>
+            <option>Labour / Helper</option><option>Fitter / Welder</option><option>Electrician / Plumber</option><option>Supervisor</option><option>Mechanical Engineer</option><option>Construction Labour</option><option>Factory Hand</option><option>Fabrication Fitter</option><option>Welding Specialist</option><option>Site Supervisor</option><option>Project Manager</option>
+          </select>
+        </div>
+        <div class="fg"><label class="flabel">Experience (Years)</label><input class="finput" type="text" placeholder="e.g. 2 years / Fresher" id="cExp"></div>
+        <div class="fg"><label class="flabel">Preferred Location</label>
+          <select class="finput">
+            <option value="">Any Location</option><option>Gujarat</option><option>Panipat</option><option>Delhi NCR</option><option>Mumbai</option><option>Bengaluru</option>
+          </select>
+        </div>
+        <div class="fg"><label class="flabel">Message (Optional)</label><textarea class="finput" rows="3" placeholder="Any additional information..."></textarea></div>
+        <button class="btn-submit" onclick="submitForm()">Submit Inquiry</button>
+        <a href="https://wa.me/917302623229" target="_blank" class="btn-wa" style="margin-top:.7rem">💬 Apply via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:.7rem">
+          <div style="width:34px;height:34px;background:linear-gradient(135deg,#3DBE29,#28a016);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:900;color:#fff;flex-shrink:0">S</div>
+          <div class="fbrand">Ssengineeringconstruction</div>
+        </div>
+        <div class="fdesc">India's trusted engineering and construction manpower provider. Placing skilled and unskilled workers across factories, construction sites, and industrial plants nationwide.</div>
+        <div style="margin-top:.9rem;font-size:.82rem;color:rgba(255,255,255,.42);line-height:1.8">📞 7302623229<br>📧 ssengineeringconstruction2@gmail.com</div>
+      </div>
+      <div>
+        <div class="fctitle">Quick Links</div>
+        <div class="flinks"><a href="#hero">Home</a><a href="#jobs">Job Categories</a><a href="#about">About Us</a><a href="#benefits">Benefits</a><a href="#contact">Contact</a></div>
+      </div>
+      <div>
+        <div class="fctitle">Job Roles</div>
+        <div class="flinks"><a href="#jobs">Labour / Helper</a><a href="#jobs">Fitter / Welder</a><a href="#jobs">Electrician</a><a href="#jobs">Supervisor</a><a href="#jobs">Project Manager</a></div>
+      </div>
+      <div>
+        <div class="fctitle">Locations</div>
+        <div class="flinks"><a href="#locations">Gujarat</a><a href="#locations">Panipat</a><a href="#locations">Delhi NCR</a><a href="#locations">Mumbai</a><a href="#locations">Bengaluru</a></div>
+      </div>
+    </div>
+    <div class="fbar">
+      <div class="fcopy">© 2024 Ssengineeringconstruction. All rights reserved.</div>
+      <div class="fsoc">
+        <a href="https://wa.me/917302623229" target="_blank" title="WhatsApp">💬</a>
+        <a href="mailto:ssengineeringconstruction2@gmail.com" title="Email">✉️</a>
+        <a href="tel:7302623229" title="Call">📞</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/917302623229" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal" onclick="modalBg(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🚀 Apply Now</div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mfg"><label class="mlabel">Full Name *</label><input class="minput" type="text" placeholder="Your full name" id="mName"></div>
+    <div class="mfg"><label class="mlabel">Phone Number *</label><input class="minput" type="tel" placeholder="10-digit mobile number" id="mPhone"></div>
+    <div class="mfg"><label class="mlabel">Job Role *</label>
+      <select class="minput" id="mRole">
+        <option value="">Select a role</option>
+        <option>Labour / Helper</option><option>Fitter / Welder</option><option>Electrician / Plumber</option><option>Supervisor</option><option>Mechanical Engineer</option><option>Construction Labour</option><option>Factory Hand</option><option>Fabrication Fitter</option><option>Welding Specialist</option><option>Site Supervisor</option><option>Project Manager</option>
+      </select>
+    </div>
+    <div class="mfg"><label class="mlabel">Experience</label><input class="minput" type="text" placeholder="Years of experience / Fresher" id="mExp"></div>
+    <div class="mfg"><label class="mlabel">Preferred Location</label>
+      <select class="minput" id="mLoc"><option value="">Any Location</option><option>Gujarat</option><option>Panipat</option><option>Delhi NCR</option><option>Mumbai</option><option>Bengaluru</option></select>
+    </div>
+    <button class="msubmit" onclick="submitModal()">Submit Application via WhatsApp</button>
+    <a href="mailto:ssengineeringconstruction2@gmail.com" style="display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:.97rem;font-weight:800;padding:12px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;margin-top:.6rem">✉️ Apply via Email</a>
+    <p style="font-size:.76rem;color:var(--muted);text-align:center;margin-top:.7rem">We will contact you within 24 hours · No placement fee</p>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hidden')},1900)})
+
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40)})
+
+document.getElementById('hbg').addEventListener('click',function(){document.getElementById('mNav').classList.toggle('open')})
+function closeMobile(){document.getElementById('mNav').classList.remove('open')}
+
+var dark=false
+document.getElementById('themeBtn').addEventListener('click',function(){
+  dark=!dark
+  document.documentElement.setAttribute('data-theme',dark?'dark':'')
+  this.textContent=dark?'☀️':'🌙'
+})
+
+function toggleFaq(btn){
+  var item=btn.closest('.faq-item'),isOpen=item.classList.contains('open')
+  document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')})
+  if(!isOpen)item.classList.add('open')
+}
+
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function modalBg(e){if(e.target===document.getElementById('modal'))closeModal()}
+
+function submitModal(){
+  var n=document.getElementById('mName').value.trim()
+  var p=document.getElementById('mPhone').value.trim()
+  var r=document.getElementById('mRole').value
+  if(!n||!p||!r){alert('Please fill in Name, Phone, and Job Role.');return}
+  var msg='Hello! I want to apply.\nName: '+n+'\nPhone: '+p+'\nRole: '+r+'\nExp: '+(document.getElementById('mExp').value||'Not specified')+'\nLocation: '+(document.getElementById('mLoc').value||'Any')
+  window.open('https://wa.me/917302623229?text='+encodeURIComponent(msg))
+  closeModal()
+}
+
+function submitForm(){
+  var n=document.getElementById('cName').value.trim()
+  var p=document.getElementById('cPhone').value.trim()
+  var r=document.getElementById('cRole').value
+  if(!n||!p){alert('Please enter your name and phone number.');return}
+  var msg='Inquiry from website:\nName: '+n+'\nPhone: '+p+'\nRole: '+(r||'Not specified')+'\nExp: '+(document.getElementById('cExp').value||'Not specified')
+  window.open('https://wa.me/917302623229?text='+encodeURIComponent(msg))
+}
+
+function animCount(el){
+  var target=parseInt(el.getAttribute('data-count'))
+  var isStrip=el.classList.contains('cnum')
+  var start=Date.now(),dur=2000
+  function tick(){
+    var p=Math.min((Date.now()-start)/dur,1)
+    var ease=1-Math.pow(1-p,3)
+    el.textContent=Math.round(ease*target)+(isStrip?'+':'')
+    if(p<1)requestAnimationFrame(tick)
+  }
+  tick()
+}
+
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('vis')
+      e.target.querySelectorAll('[data-count]').forEach(animCount)
+      io.unobserve(e.target)
+    }
+  })
+},{threshold:.1})
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})
+
+var co=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-count]').forEach(animCount)
+      co.unobserve(e.target)
+    }
+  })
+},{threshold:.2})
+document.querySelectorAll('.counter-strip').forEach(function(el){co.observe(el)})
+
+setTimeout(function(){
+  document.querySelectorAll('.hstat .num[data-count]').forEach(animCount)
+},2100)
+</script>
+</body>
+</html>
